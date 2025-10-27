@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SQL基礎_演習問題</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cover-title {
+  text-align: center;
+  font-size: 4em;
+}
+
+.subtitle {
+  margin-top: 3em;
+  font-size: 3em;
+  text-align: center;
+}
+
+.cover-container {
+  display: flex;
+  justify-content: space-evenly;
+  height: 100%;
+  margin-top: 50%;
+  margin-left: 20px;
+  margin-right: 20px;
+  page-break-after: always;
+  text-align: center;
+  font-size: 2em;
+}
+.cover-innner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.title-wrapper {
+  width: 100%;
+}
+.title-wrapper h1 {
+  font-size: 60px;
+}
+
+.create-at-wrapper {
+  font-weight: 500;
+}
+
+.company-name-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: auto;
+}
+.company-name-wrapper .company-logo-img {
+  max-width: 80px;
+}
+.company-name-wrapper .compay-name {
+  font-weight: 600;
+  padding-right: 80px;
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<!-- # 表紙 -->
+<div class="cover-container">
+    <div class="cover-innner">
+    <div class="title-wrapper"><h1 class="cover-title">SQL基礎 演習問題</h1></div>
+        <div class="create-at-wrapper"><span>2024/12/11</span></div>
+        <div class="company-name-wrapper">
+        <img class="company-logo-img" src="fullness-logo.png">
+        <span class="company-name">株式会社フルネス</span>
+        </div>
+    </div>
+</div>
+<!-- # 改ページ -->
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E3%82%92%E3%81%AF%E3%81%98%E3%82%81%E3%82%8B%E5%89%8D%E3%81%AB">演習をはじめる前に</h1>
+<h2 id="%E6%BC%94%E7%BF%92%E3%81%A7%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E6%A7%8B%E9%80%A0%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E6%A7%8B%E9%80%A0">演習で使用するテーブル構造とデータ構造</h2>
+<h3 id="1-department%E9%83%A8%E7%BD%B2%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">1. DEPARTMENT(部署テーブル)</h3>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>物理カラム名</th>
+        <th>型名</th>
+        <th>論理カラム名</th>
+        <th>主キー</th>
+        <th>NOT NULL</th>
+    </tr>
+    <tr><td>DEPT_NO</td><td>NUMBER(3)</td><td>部署番号</td><td>〇</td><td></td></tr>
+    <tr><td>DEPT_NAME</td><td>VARCHAR(20)</td><td>部署名</td><td></td><td></td></tr>
+</table>
+<h5> 表-1 DEPARTMENT(部署テーブル)の構造</h5> 
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>DEPT_NO</th>
+        <th>DEPT_NAME</th>
+    </tr>
+    <tr><td>101</td><td>総務部</td></tr>
+    <tr><td>102</td><td>経理部</td></tr>
+    <tr><td>103</td><td>人事部</td></tr>
+    <tr><td>104</td><td>開発部</td></tr>
+    <tr><td>105</td><td>営業部</td></tr>
+</table>
+<h5> 表-2 部署テーブルのデータ</h5> 
+<!-- # 改ページ -->
+<div style="page-break-before:always"></div> 
+<h2 id="%E6%BC%94%E7%BF%92%E3%81%A7%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E6%A7%8B%E9%80%A0%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E6%A7%8B%E9%80%A0">演習で使用するテーブル構造とデータ構造</h2>
+<h3 id="2-employee%E7%A4%BE%E5%93%A1%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">2. EMPLOYEE(社員テーブル)</h3>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>物理カラム名</th>
+        <th>型名</th>
+        <th>論理カラム名</th>
+        <th>主キー</th>
+        <th>NOT NULL</th>
+    </tr>
+    <tr><td>EMP_NO</td><td>NUMERIC(4)</td><td>社員番号</td><td>〇</td><td></td></tr>
+    <tr><td>EMP_NAME</td><td>VARCHAR(20)</td><td>社員名</td><td></td><td></td></tr>
+    <tr><td>BIRTHDAY</td><td>DATE</td><td>生年月日</td><td></td><td></td></tr>
+    <tr><td>DEPT_NO</td><td>NUMERIC(3)</td><td>部署番号</td><td></td><td></td></tr>
+</table>
+<h5> 表-3 EMPLOYEE(社員テーブル)の構造</h5> 
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>EMP_NO</th>
+        <th>EMP_NAME</th>
+        <th>BIRTHDAY</th>
+        <th>DEPT_NO</th>
+    </tr>
+    <tr><td>1001</td><td>田中</td><td>1982-02-02</td><td>102</td></tr>
+    <tr><td>1002</td><td>鈴木</td><td>1985-03-03</td><td>101</td></tr>
+    <tr><td>1003</td><td>佐藤</td><td>1977-04-04</td><td>104</td></tr>
+    <tr><td>1004</td><td>井上</td><td>1986-05-05</td><td>105</td></tr>
+    <tr><td>1005</td><td>加藤</td><td>1975-06-06</td><td>103</td></tr>
+    <tr><td>1006</td><td>松本</td><td>1983-07-07</td><td>104</td></tr>
+    <tr><td>1007</td><td>山下</td><td>1979-08-08</td><td>105</td></tr>
+    <tr><td>1008</td><td>渡辺</td><td>1971-09-09</td><td>104</td></tr>
+    <tr><td>1001</td><td>山本</td><td>1988-01-01</td><td></td></tr>
+</table>
+<h5> 表-4 社員テーブルのデータ</h5> 
+<!-- # 改ページ -->
+<div style="page-break-before:always"></div> 
+<h2 id="%E6%BC%94%E7%BF%92%E3%81%A7%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E6%A7%8B%E9%80%A0%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E6%A7%8B%E9%80%A0">演習で使用するテーブル構造とデータ構造</h2>
+<h3 id="3-parttime%E3%82%A2%E3%83%AB%E3%83%90%E3%82%A4%E3%83%88%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">3. PARTTIME(アルバイトテーブル)</h3>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>物理カラム名</th>
+        <th>型名</th>
+        <th>論理カラム名</th>
+        <th>主キー</th>
+        <th>NOT NULL</th>
+    </tr>
+    <tr><td>PART_NO</td><td>NUMERIC(4)</td><td>アルバイト番号</td><td>〇</td><td></td></tr>
+    <tr><td>PART_NAME</td><td>VARCHAR(20)</td><td>アルバイト名</td><td></td><td></td></tr>
+</table>
+<h5> 表-5 PARTTIME(アルバイトテーブル)の構造</h5> 
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>PART_NO</th>
+        <th>PART_NAME</th>
+    </tr>
+    <tr><td>9001</td><td>佐藤</td></tr>
+    <tr><td>9002</td><td>森田</td></tr>
+    <tr><td>9003</td><td>鈴木</td></tr>
+</table>
+<h5> 表-6 アルバイトテーブルのデータ</h5> 
+<!-- # 改ページ -->
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-01-dml%E5%8F%82%E7%85%A7%E7%B3%BBsql">演習問題-01 DML(参照系SQL)</h1>
+<h2 id="%E5%8F%82%E7%85%A7%E7%B3%BBsql%E3%81%AE%E5%AE%9F%E8%A1%8C">参照系SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9201-1">演習01-1</h3>
+<p>社員テーブルからすべてのレコードとカラムを取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-2">演習01-2</h3>
+<p>社員テーブルから部署番号を取得するSQLを実行しなさい。<br/>
+ただし、部署番号は重複しないように取得すること。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-3">演習01-3</h3>
+<p>社員テーブルから、社員番号が1005のレコードの社員番号、社員名、生年月日を取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-4">演習01-4</h3>
+<p>社員テーブルから、部署番号が102以上104以下のレコードの社員名、部署番号を取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-5">演習01-5</h3>
+<p>社員テーブルから、部署番号がNULLのレコードのすべてのカラムを取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-6">演習01-6</h3>
+<p>社員テーブルから、部署番号が104以外のレコードの社員番号、社員名、部署番号を取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-7">演習01-7</h3>
+<p>社員テーブルから、部署番号が101または105のレコードの社員名、部署番号を取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-8">演習01-8</h3>
+<p>社員テーブルから、社員名が「山」で始まるレコードの社員名を取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-9">演習01-9</h3>
+<p>社員テーブルを年齢の若い順に並べ替えて、すべてのレコードとカラムを取得するSQLを実行しなさい。</p>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-01-dml%E5%8F%82%E7%85%A7%E7%B3%BBsql">演習問題-01 DML(参照系SQL)</h1>
+<h2 id="%E5%8F%82%E7%85%A7%E7%B3%BBsql%E3%81%AE%E5%AE%9F%E8%A1%8C">参照系SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9201-10">演習01-10</h3>
+<p>社員テーブルを部署番号の降順、年齢の高い順に並べ替えて、すべてのレコードとカラムを取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-11">演習01-11</h3>
+<p>社員テーブルからすべてのレコードの社員名、生年月日を取得するSQLを実行しなさい。<br/>ただし、生年月日はYYYY年MM月DD日の書式で取得すること。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-12">演習01-12</h3>
+<p>社員テーブルから、部署番号は何種類あるかを取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-13">演習01-13</h3>
+<p>社員テーブルから、一番大きな数値の社員番号を取得するSQLを実行しなさい。<br/>ただし、カラム名には「最大」という別名をつけること。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-14">演習01-14</h3>
+<p>社員テーブルを部署ごとに分類し、各部署で年齢の一番若い社員の部署番号、生年月日を取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9201-15">演習01-15</h3>
+<p>社員テーブルから、2名以上の社員が所属している部署において、それぞれの部署の中で一番年齢が高い社員の生年月日を部署番号と共に取得するSQLを実行しなさい。</p>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-02-dml%E6%9B%B4%E6%96%B0%E7%B3%BBsql">演習問題-02 DML(更新系SQL)</h1>
+<h2 id="%E6%9B%B4%E6%96%B0%E7%B3%BBsql%E3%81%AE%E5%AE%9F%E8%A1%8C">更新系SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9202-1">演習02-1</h3>
+<p>社員テーブルの全社員の社員番号に100加算するSQLを実行しなさい。その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9202-2">演習02-2</h3>
+<p>社員テーブルの社員番号1104のレコードの部署番号を101に更新するSQLを実行しなさい。</br>その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9202-3">演習02-3</h3>
+<p>社員テーブルに以下の表に示すレコードを追加するSQLを実行しなさい。</br>そのとき、SQLにはカラム名の指定もつけること。</br>その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>EMP_NO</th>
+        <th>EMP_NAME</th>
+        <th>BIRTHDAY</th>
+        <th>DEPT_NO</th>
+    </tr>
+    <tr><td>1110</td><td>橋本</td><td>1987-10-10</td><td>103</td></tr>
+</table>
+<h5> 表-7 追加レコード</h5> 
+<h3 id="%E6%BC%94%E7%BF%9202-4">演習02-4</h3>
+<p>演習2-3で実行したSQLを、再度実行するとどうなるか、確認しなさい。</br>また、なぜそうなるか理由を考えなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9202-5">演習02-5</h3>
+<p>社員テーブルから、社員番号1110のレコードを削除するSQLを実行しなさい。</br>その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9202-6">演習02-6</h3>
+<p>社員テーブルから、全レコードを削除するSQLを実行しなさい。</br>その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<h4 id="%E2%80%BB%E6%BC%94%E7%BF%92%E3%81%8C%E7%B5%82%E4%BA%86%E3%81%97%E3%81%9F%E3%82%89%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E7%94%A8sql%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%97%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84">※演習が終了したら「環境構築用.sql」を実行してデータをリセットしてください。</h4>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-03-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E7%B5%90%E5%90%88">演習問題-03 テーブル結合</h1>
+<h2 id="%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E7%B5%90%E5%90%88sql%E3%81%AE%E5%AE%9F%E8%A1%8C">テーブル結合SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9203-1">演習03-1</h3>
+<p>社員テーブルと部署テーブルを結合して、すべてのレコードの社員番号、社員名、部署名を取得するSQLを実行しなさい。
+</br>ただし、テーブル別名を使用し、WHERE句を使用した結合で記述すること。</p>
+<h3 id="%E6%BC%94%E7%BF%9203-2">演習03-2</h3>
+<p>社員テーブルと部署テーブルを直積結合するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9203-3">演習03-3</h3>
+<p>社員テーブルに対して、部署テーブルを内部結合して、すべてのカラムを取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9203-4">演習03-4</h3>
+<p>社員テーブルに対して、部署テーブルを左側外部結合して、社員番号、社員名、部署名を取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9203-5">演習03-5</h3>
+<p>社員テーブルに対して、部署テーブルを自然結合して、すべてのカラムを取得するSQLを実行しなさい。</p>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-04-%E5%89%AF%E5%95%8F%E5%90%88%E3%81%9B">演習問題-04 副問合せ</h1>
+<h2 id="%E5%89%AF%E5%95%8F%E5%90%88%E3%81%9Bsql%E3%81%AE%E5%AE%9F%E8%A1%8C">副問合せSQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9204-1">演習04-1</h3>
+<p>社員テーブルと部署テーブルから、部署名が「営業部」の社員名を取得するSQLを実行しなさい。
+</br>ただし、IN演算子を使用すること。</p>
+<h3 id="%E6%BC%94%E7%BF%9204-2">演習04-2</h3>
+<p>演習04-1をEXISTSを使用したSQLに書き換えて実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9204-3">演習04-3</h3>
+<p>社員テーブルと部署テーブルから、部署テーブルに登録されている部署に所属していない社員の社員名を取得するSQLを実行しなさい。
+</br>ただし、NOT EXISTS演算子を使用すること。</p>
+<h3 id="%E6%BC%94%E7%BF%9204-4">演習04-4</h3>
+<p>演習04-3をNOT IN演算子を使用したSQLに書き換えて実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9204-5">演習04-5</h3>
+<p>社員テーブルと部署テーブルから、社員名と部署名を取得するSQLを実行しなさい。
+</br>ただし、SELECT句に副問い合わせを使用すること。</p>
+<h3 id="%E6%BC%94%E7%BF%9204-6">演習04-6</h3>
+<p>社員テーブルと部署テーブルから、部署テーブルに登録されている部署に所属している社員が2人の部署の部署番号を取得するSQLを実行しなさい。
+</br>ただし、FROM句に副問い合わせを使用すること。</p>
+<div style="page-break-before:always"></div>
+<h3 id="%E6%BC%94%E7%BF%9204-7">演習04-7</h3>
+<p>社員テーブルと部署テーブルから、社員名が「松本」のレコードの部署番号を演習4-6で求めた部署番号に変更するSQLを実行し、その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9204-8">演習04-8</h3>
+<p>社員テーブルに以下のレコードを追加するSQLを実行し、その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>EMP_NO</th>
+        <th>EMP_NAME</th>
+        <th>BIRTHDAY</th>
+        <th>DEPT_NO</th>
+    </tr>
+    <tr><td>最大社員番号+1</td><td>上田</td><td>1981-01-02</td><td>最小部署番号</td></tr>
+</table>
+<h5> 表-8 追加レコード</h5>
+<h3 id="%E6%BC%94%E7%BF%9204-9">演習04-9</h3>
+<p>社員テーブルから、部署名が「人事部」のレコードを削除するSQLを実行し、その結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<h4 id="%E2%80%BB%E6%BC%94%E7%BF%92%E3%81%8C%E7%B5%82%E4%BA%86%E3%81%97%E3%81%9F%E3%82%89%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E7%94%A8sql%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%97%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84">※演習が終了したら「環境構築用.sql」を実行してデータをリセットしてください。</h4>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-05-%E5%92%8C%E9%9B%86%E5%90%88">演習問題-05 和集合</h1>
+<h2 id="%E5%92%8C%E9%9B%86%E5%90%88sql%E3%81%AE%E5%AE%9F%E8%A1%8C">和集合SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9205-1">演習05-1</h3>
+<p>社員テーブルから社員名を取得するSQLの結果とアルバイトテーブルからアルバイト名を取得するSQLの結果を結合し、すべてを取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9205-2">演習05-2</h3>
+<p>演習05-1の結果から社員名とアルバイト名が同じ名前を排除した結果を取得するSQLを実行しなさい。</p>
+<div style="page-break-before:always"></div
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-06-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E4%BD%9C%E6%88%90">演習問題-06 テーブルの作成</h1>
+<h2 id="%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E4%BD%9C%E6%88%90sql%E3%81%AE%E5%AE%9F%E8%A1%8C">テーブル作成SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9206-1">演習06-1</h3>
+<p>下記のデータ構造を持ったテーブルSTUDENT(生徒テーブル)を作成するSQLを実行しなさい。</p>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>物理カラム名</th>
+        <th>型名</th>
+        <th>論理カラム名</th>
+        <th>主キー</th>
+        <th>NOT NULL</th>
+    </tr>
+    <tr><td>STUDENT_ID</td><td>NUMERIC(2)</td><td>生徒番号</td><td>〇</td><td>〇</td></tr>
+    <tr><td>STUDENT_NAME</td><td>VARCHAR(20)</td><td>生徒名</td><td></td><td>〇</td></tr>
+    <tr><td>CLASSROOM</td><td>CHAR(2)</td><td>クラス</td><td></td><td>〇</td></tr>
+</table>
+<h5> 表-9 STUDENT(生徒テーブル)の構造</h5>     
+<h3 id="%E6%BC%94%E7%BF%9206-2">演習06-2</h3>
+<p>下記の表に記載されたデータを、テーブルに追加するSQLを実行しなさい。
+</br>ただし、SQLは直接タイプして実行せず、ファイルに記述した上でまとめて実行すること。
+</br>実行した結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;"><th>STUDENT_ID</th><th>STUDENT_NAME</th><th>CLASSROOM</th></tr>
+    <tr><td>1</td><td>秋田</td><td>3A</td></tr>
+    <tr><td>2</td><td>千葉</td><td>3A</td></tr>
+    <tr><td>3</td><td>香川</td><td>3A</td></tr>
+    <tr><td>4</td><td>長崎</td><td>3B</td></tr>
+    <tr><td>5</td><td>山口</td><td>3B</td></tr>
+    <tr><td>6</td><td>福井</td><td>3B</td></tr>
+    <tr><td>7</td><td>石川</td><td>3B</td></tr>
+    <tr><td>8</td><td>福島</td><td>3C</td></tr>
+    <tr><td>9</td><td>宮崎</td><td>3C</td></tr>
+    <tr><td>10</td><td>長野</td><td>3C</td></tr>
+</table> 
+<h5> 表-10 生徒テーブルに追加するレコード</h5> 
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-06-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E4%BD%9C%E6%88%90">演習問題-06 テーブルの作成</h1>
+<h2 id="%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E4%BD%9C%E6%88%90sql%E3%81%AE%E5%AE%9F%E8%A1%8C">テーブル作成SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9206-3">演習06-3</h3>
+<p>下記の構造をもったテーブルを作成するSQLを実行しなさい。</p>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>物理カラム名</th>
+        <th>型名</th>
+        <th>論理カラム名</th>
+        <th>主キー</th>
+        <th>NOT NULL</th>
+    </tr>
+    <tr><td>STUDENT_ID</td><td>NUMERIC(2)</td><td>生徒番号</td><td>〇</td><td>〇</td></tr>
+    <tr><td>JAPANESE</td><td>NUMERIC(3)</td><td>国語</td><td></td><td></td></tr>
+    <tr><td>MATH</td><td>NUMERIC(3)</td><td>数学</td><td></td><td></td></tr>
+    <tr><td>SCIENCE</td><td>NUMERIC(3)</td><td>理科</td><td></td><td></td></tr>
+    <tr><td>SOCIETY</td><td>NUMERIC(3)</td><td>社会</td><td></td><td></td></tr>
+    <tr><td>ENGLISH</td><td>NUMERIC(3)</td><td>英語</td><td></td><td></td></tr>
+</table>
+<h5> 表-10 EXAM(試験テーブル)の構造</h5>  
+<h3 id="%E6%BC%94%E7%BF%9206-4">演習06-4</h3>
+<p>下記の表に記載されたデータをテーブルに追加するSQLを実行しなさい。
+</br>ただし、SQLは直接タイプして実行せず、ファイルに記述した上でまとめて実行しなさい。
+</br>実行した結果を確認するための参照系のSQLも合わせて実行しなさい。</p>
+<table border="1" style="text-align: center;">
+    <tr style="background-color: #d5f5d5;">
+        <th>STUDENT_ID</th>
+        <th>JAPANESE</th>
+        <th>MATH</th>
+        <th>SCIENCE</th>
+        <th>SOCIETY</th>
+        <th>ENGLISH</th>
+    </tr>
+    <tr><td>1</td><td>37</td><td>49</td><td>80</td><td>90</td><td>64</td></tr>
+    <tr><td>2</td><td>70</td><td>69</td><td>34</td><td>58</td><td>92</td></tr>
+    <tr><td>3</td><td>100</td><td>97</td><td>79</td><td>83</td><td>81</td></tr>
+    <tr><td>4</td><td>36</td><td>47</td><td>58</td><td>69</td><td>70</td></tr>
+    <tr><td>5</td><td>63</td><td>100</td><td>95</td><td>32</td><td>46</td></tr>
+    <tr><td>6</td><td>98</td><td>36</td><td>54</td><td>100</td><td>66</td></tr>
+    <tr><td>7</td><td>86</td><td>48</td><td>29</td><td>77</td><td>79</td></tr>
+    <tr><td>8</td><td>71</td><td>97</td><td>80</td><td>88</td><td>100</td></tr>
+    <tr><td>9</td><td>46</td><td>58</td><td>100</td><td>66</td><td>93</td></tr>
+    <tr><td>10</td><td>19</td><td>79</td><td>60</td><td>44</td><td>21</td></tr>
+</table> 
+<h5> 表-11 試験テーブルに追加するレコード</h5> 
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-07-%E5%88%B6%E7%B4%84">演習問題-07 制約</h1>
+<h2 id="%E5%88%B6%E7%B4%84%E4%BD%9C%E6%88%90sql%E3%81%AE%E5%AE%9F%E8%A1%8C">制約作成SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9207-1">演習07-1</h3>
+<p>試験テーブルの生徒番号は、生徒テーブルの生徒番号を参照させたいが、テーブル作成時には外部キー、参照制約について定義していない。SQLコマンドで試験テーブルに外部キーと参照制約の定義を追加しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9207-2">演習07-2</h3>
+<p>試験テーブルに存在している生徒番号1のレコードを、生徒テーブルから削除しようとするとどうなるか確認しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9207-3">演習07-3</h3>
+<p>生徒テーブルに存在していない生徒番号11のレコードを試験テーブルに追加しようとするとどうなるか確認しなさい。</p>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-08-%E3%83%93%E3%83%A5%E3%83%BC">演習問題-08 ビュー</h1>
+<h2 id="%E3%83%93%E3%83%A5%E3%83%BC%E4%BD%9C%E6%88%90%E3%81%A8%E6%93%8D%E4%BD%9Csql%E3%81%AE%E5%AE%9F%E8%A1%8C">ビュー作成と操作SQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9208-1">演習08-1</h3>
+<p>生徒名が「福」で始まるレコードの各教科の点数を取得するSQLを、副問い合わせを使って実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9208-2">演習08-2</h3>
+<p>演習08-1で作ったSQLを、V_STUDENTというビューとして登録しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9208-3">演習08-3</h3>
+<p>演習08-2で作成したビューの全カラムを取得するSQLを実行しなさい。</p>
+<h3 id="%E6%BC%94%E7%BF%9208-4">演習08-4</h3>
+<p>演習08-2で作成したビューを削除するSQLを実行しなさい。
+</br>また、ビューを削除してもビューの基となった生徒テーブルや試験テーブルに影響がないことを参照系SQLを実行して確認しなさい。</p>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-09-%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B6%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3">演習問題-09 トランザクション</h1>
+<h2 id="%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B6%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3sql%E3%81%AE%E5%AE%9F%E8%A1%8C">トランザクションSQLの実行</h2>
+<h3 id="%E6%BC%94%E7%BF%9209-1-rollback%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">演習09-1: ROLLBACKについて確認する</h3>
+<ol>
+<li>BEGIN文を実行する。</li>
+<li>生徒テーブルから生徒番号が7のレコードのクラスを「3C」に更新する。</li>
+<li>参照系SQLを実行し、2の更新が反映されていることを確認する。</li>
+<li>試験テーブルから生徒番号が10のレコードを削除する。</li>
+<li>参照系SQLを実行し、4の更新が反映されていることを確認する。</li>
+<li>ROLLBACK文を実行する。</li>
+<li>生徒テーブルと試験テーブルに対して参照系SQLを実行し、2と4の更新が反映されていないことを確認する。</li>
+</ol>
+<h3 id="%E6%BC%94%E7%BF%9209-2-commit%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">演習09-2: COMMITについて確認する</h3>
+<ol>
+<li>BEGIN文を実行する。</li>
+<li>生徒テーブルから生徒番号が7のレコードのクラスを「3C」に更新する。</li>
+<li>参照系SQLを実行し、2の更新が反映されていることを確認する。</li>
+<li>試験テーブルから生徒番号が10のレコードを削除する。</li>
+<li>参照系SQLを実行し、4の更新が反映されていることを確認する。</li>
+<li>COMMIT文を実行する。</li>
+<li>生徒テーブルと試験テーブルに対して参照系SQLを実行し、2と4の更新が反映されていることを確認する。</li>
+</ol>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-10-%E3%83%AD%E3%83%83%E3%82%AF">演習問題-10 ロック</h1>
+<h2 id="%E6%9A%97%E9%BB%99%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%81%A8%E6%98%8E%E7%A4%BA%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">暗黙的なロックと明示的なロックを確認する</h2>
+<h3 id="%E6%BC%94%E7%BF%92%E6%BA%96%E5%82%99">演習準備</h3>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a%E3%81%AE%E8%B5%B7%E5%8B%95">クライアントAの起動</h4>
+<ol>
+<li>[SQL Shell(psql)]を起動し、以下の内容でログインする。</li>
+</ol>
+<table border="1">
+    <thead>
+        <tr style="background-color: #d5f5d5;">
+            <th>項目</th>
+            <th>値</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Server [localhost]:</th>
+            <td>enterキー</td>
+        </tr>
+        <tr>
+            <th>Database [postgres]:</th>
+            <td>exercise</td>
+        </tr>
+        <tr>
+            <th>Port [5432]:</th>
+            <td>enterキー</td>
+        </tr>
+        <tr>
+            <th>Username [postgres]:</th>
+            <td>postgres</td>
+        </tr>
+        <tr>
+            <th>Client Encoding [SJIS]:</th>
+            <td>enterキー</td>
+        </tr>
+    </tbody>
+</table>
+[exercise=#]が表示される。
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b%E3%81%AE%E8%B5%B7%E5%8B%95">クライアントBの起動</h4>
+<ol>
+<li>[SQL Shell(psql)]を起動し、以下の内容でログインする。</li>
+</ol>
+<table border="1">
+    <thead>
+        <tr style="background-color: #d5f5d5;">
+            <th>項目</th>
+            <th>値</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Server [localhost]:</th>
+            <td>enterキー</td>
+        </tr>
+        <tr>
+            <th>Database [postgres]:</th>
+            <td>exercise</td>
+        </tr>
+        <tr>
+            <th>Port [5432]:</th>
+            <td>enterキー</td>
+        </tr>
+        <tr>
+            <th>Username [postgres]:</th>
+            <td>postgres</td>
+        </tr>
+        <tr>
+            <th>Client Encoding [SJIS]:</th>
+            <td>enterキー</td>
+        </tr>
+        <tr>
+            <th>ユーザー exercise のパスワード:</th>
+            <td>exercise</td>
+        </tr>
+    </tbody>
+</table>
+[exercise=#]が表示される。
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-10-%E3%83%AD%E3%83%83%E3%82%AF">演習問題-10 ロック</h1>
+<h2 id="%E6%9A%97%E9%BB%99%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%81%A8%E6%98%8E%E7%A4%BA%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">暗黙的なロックと明示的なロックを確認する</h2>
+<h3 id="%E6%BC%94%E7%BF%9210-1-%E6%9A%97%E9%BB%99%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">演習10-1： 暗黙的なロックについて確認する</h3>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol>
+<li>BEGIN文を実行する。</li>
+<li>STUDENT(生徒)テーブルから生徒番号が10のレコードのクラスを「3D」に更新する。</li>
+<li>SELECT文を実行して、クラスが更新されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b">[クライアントB]</h4>
+<ol start="4">
+<li>2で実施した更新は、反映されていないことを確認する。</li>
+<li>BEGIN文を実行する。</li>
+<li>STUDENT(生徒)テーブルから生徒番号が1のレコードのクラスを「3E」に更新する。</li>
+<li>SELECT文を実行して、クラスが更新されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol start="8">
+<li>6で実施した更新は、反映されていないことを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b">[クライアントB]</h4>
+<ol start="9">
+<li>STUDENT(生徒)テーブルから生徒番号が10のレコードのクラスを「3F」に更新する。
+</br>生徒番号10のレコードはクライアントAによって、暗黙的なロックが該当レコードに対してかけられており、クライアントBの処理が待たされている(処理結果が表示されない)ことを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol start="10">
+<li>COMMIT文を実行する。</li>
+<li>2で実施した更新が反映されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b">[クライアントB]</h4>
+<ol start="12">
+<li>クライアントAによるロックが解除され、9で実施した更新が実行されたことを確認する。</li>
+<li>9で実施した更新が反映されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol start="14">
+<li>9で実施した更新が反映されていないことを確認する。</li>
+<li>BEGIN文を実行する。</li>
+<li>STUDENT(生徒)テーブルから生徒番号が1のレコードのクラスを「3G」に更新する。
+</br>生徒番号1のレコードはクライアントBによって、暗黙的なロックが該当レコードに対してかけられており、クライアントAの処理が待たされている(処理結果が表示されない)ことを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b">[クライアントB]</h4>
+<ol start="17">
+<li>ROLLBACK文を実行する。</li>
+<li>クライアントBによるトランザクション処理(6と9)が取り消されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol start="19">
+<li>クライアントBによるロックが解除され、16の処理が実行されたことを確認する。</li>
+<li>16で実施した更新が反映されていることを確認する。</li>
+<li>COMMIT文を実行する。</li>
+<li>2と16で実施した更新が反映されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b">[クライアントB]</h4>
+<ol start="23">
+<li>2と16で実施した更新が反映されていることを確認する。</li>
+</ol>
+<div style="page-break-before:always"></div>
+<h1 id="%E6%BC%94%E7%BF%92%E5%95%8F%E9%A1%8C-10-%E3%83%AD%E3%83%83%E3%82%AF">演習問題-10 ロック</h1>
+<h2 id="%E6%9A%97%E9%BB%99%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%81%A8%E6%98%8E%E7%A4%BA%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">暗黙的なロックと明示的なロックを確認する</h2>
+<h3 id="%E6%BC%94%E7%BF%9210-2-%E6%98%8E%E7%A4%BA%E7%9A%84%E3%81%AA%E3%83%AD%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">演習10-2： 明示的なロックについて確認する</h3>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol>
+<li>BEGIN文を実行する。</li>
+<li>STUDENT(生徒)テーブルから生徒番号が5のレコードに対して、該当レコードに対して明示的なロックを行う。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b">[クライアントB]</h4>
+<ol start="3">
+<li>BEGIN文を実行する。</li>
+<li>STUDENT(生徒)テーブルから生徒番号が5のレコードに対して、該当レコードに対して明示的なロックを行う。
+</br>生徒番号5のレコードはクライアントAによって、暗黙的なロックが該当レコードに対してかけられており、クライアントBの処理が待たされている(処理結果が表示されない)ことを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol start="5">
+<li>STUDENT(生徒)テーブルから生徒番号が5のレコードのクラスを「3A」に更新する。</li>
+<li>COMMIT文を実行する。</li>
+<li>5で実施した更新が反映されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88b">[クライアントB]</h4>
+<ol start="8">
+<li>クライアントAによるロックが解除され、4の更新処理が実行されたことを確認し、5で実施した更新が反映されていることを確認する。</li>
+<li>STUDENT(生徒)テーブルから生徒番号が5のレコードのクラスを「3C」に更新する。</li>
+<li>COMMIT文を実行する。</li>
+<li>9で実施した更新が反映されていることを確認する。</li>
+</ol>
+<h4 id="%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88a">[クライアントA]</h4>
+<ol start="12">
+<li>9で実施した更新が反映されていることを確認する。</li>
+</ol>
+
+</body>
+</html>
